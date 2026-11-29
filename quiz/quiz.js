@@ -13,3 +13,15 @@ let score = 0;
     <div id="options-container"></div>
   `;
     }
+    const optionsContainer = document.getElementById('options-container');
+
+  // Create a button for each answer choice
+  currentQ.options.forEach((optionText, index) => {
+    const button = document.createElement('button');
+    button.textContent = optionText;
+    button.style.display = 'block';
+    button.style.margin = '8px 0';
+    
+    button.addEventListener('click', () => handleAnswer(index));
+    optionsContainer.appendChild(button);
+  });
