@@ -25,3 +25,16 @@ let score = 0;
     button.addEventListener('click', () => handleAnswer(index));
     optionsContainer.appendChild(button);
   });
+  function handleAnswer(selectedIndex) {
+  if (selectedIndex === questions[currentQuestionIndex].answer) {
+    score++;
+  }
+
+  currentQuestionIndex++;
+
+  if (currentQuestionIndex < questions.length) {
+    showQuestion(); // Overwrites with next question
+  } else {
+    showResults();  // Overwrites with final score
+  }
+}
