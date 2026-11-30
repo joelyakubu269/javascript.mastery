@@ -14,7 +14,9 @@ let score = 0;
     }
   }
     start.addEventListener("click",()=>{
-
+      if (questions.length > 0) {
+    showQuestion();
+  }
     })
     function showQuestion() {
   const currentQ = questions[currentQuestionIndex];
