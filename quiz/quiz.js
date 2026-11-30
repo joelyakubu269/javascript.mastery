@@ -9,7 +9,10 @@ async function loadQuizData(){
   try{
     const response= await fetch("./quiz.json")
     const data= response.json()
-    const questions= data.questions
+     questions= data.questions
+  }catch(error){
+    console.error("error in fetching the data",error)
+    display.innerHTML= "<p>Error loading quiz questions. Make sure you are using a local server!</p>"
   }
 }
 
