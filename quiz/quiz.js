@@ -1,53 +1,68 @@
-const start= document.getElementById("start")
-const display= doocument.getElementById("container")
+const start = document.getElementById("start");
+const display = document.getElementById("container");
+
+let questions = [];
 let currentQuestionIndex = 0;
 let score = 0;
-  // fetch the json file while the page loads
-  async function loadQuizData(){
-    try{
-      const response = await fetch("./quiz.json")
-      const data = await response.json()
-      questions= data.questions
-    }catch(error){
-      console.error("Failed to load quiz.json:", error);
+
+async function loadQuizData() {
+  try {
+    const response = await fetch("./quiz.json");
+    const data = await response.json();
+    questions = data.questions;
+  } catch (error) {
+    console.error("Failed to load quiz.json:", error);
     display.innerHTML = "<p>Error loading quiz questions. Make sure you are using a local server!</p>";
-    }
   }
-    start.addEventListener("click",()=>{
-      if (questions.length > 0) {
+}
+
+start.addEventListener("click", () => {
+  if (questions.length > 0) {
     showQuestion();
   }
-    })
-    function showQuestion() {
+});
+
+function showQuestion() {
   const currentQ = questions[currentQuestionIndex];
-  app.innerHTML = `
+  display.innerHTML = `
     <h2>Question ${currentQuestionIndex + 1} of ${questions.length}</h2>
     <p>${currentQ.question}</p>
     <div id="options-container"></div>
   `;
-    }
-    const optionsContainer = document.getElementById('options-container');
 
-  // Create a button for each answer choice
+  const optionsContainer = document.getElementById("options-container");
+
   currentQ.options.forEach((optionText, index) => {
-    const button = document.createElement('button');
+    const button = document.createElement("button");
     button.textContent = optionText;
-    button.style.display = 'block';
-    button.style.margin = '8px 0';
-    
-    button.addEventListener('click', () => handleAnswer(index));
+    button.style.display = "block";
+    button.style.margin = "8px 0";
+
+    button.addEventListener("click", () => handleAnswer(index));
     optionsContainer.appendChild(button);
   });
-  function handleAnswer(selectedIndex) {
-  if (selectedIndex === questions[currentQuestionIndex].answer) {
+}
+
+function handleAnswer(selectedIndex) {
+  if (selectedIndex === questions[currentQuestionIndex].correctAnswer) {
     score++;
   }
 
   currentQuestionIndex++;
 
   if (currentQuestionIndex < questions.length) {
-    showQuestion(); // Overwrites with next question
+    showQuestion();
   } else {
-    showResults();  // Overwrites with final score
+    showResults();
   }
 }
+
+function showResults() {
+  display.innerHTML = `
+    <h2>Quiz Complete!</h2>
+    <p>You scored ${score} out of ${questions.length}.</p>
+    <button onclick="location.reload()">Restart Quiz</button>
+  `;
+}
+
+loadQuizData();
