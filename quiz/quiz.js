@@ -7,6 +7,10 @@ let score = 0;
     try{
       const response = await fetch("./quiz.json")
       const data = await response.json()
+      questions= data.questions
+    }catch(error){
+      console.error("Failed to load quiz.json:", error);
+    display.innerHTML = "<p>Error loading quiz questions. Make sure you are using a local server!</p>";
     }
   }
     start.addEventListener("click",()=>{
