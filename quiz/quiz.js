@@ -3,7 +3,12 @@ const display= doocument.getElementById("container")
 let currentQuestionIndex = 0;
 let score = 0;
   // fetch the json file while the page loads
-  
+  async function loadQuizData(){
+    try{
+      const response = await fetch("./quiz.json")
+      const data = await response.json()
+    }
+  }
     start.addEventListener("click",()=>{
 
     })
