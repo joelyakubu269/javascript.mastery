@@ -8,7 +8,7 @@ let score = 0;
 async function loadQuizData(){
   try{
     const response= await fetch("./quiz.json")
-    const data= response.json()
+    const data= await response.json()
      questions= data.questions
   }catch(error){
     console.error("error in fetching the data",error)
