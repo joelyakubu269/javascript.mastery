@@ -1,5 +1,5 @@
 let arr= ["a","b","c","c","b","a","a"]
-const frequent=(array)=>{
+const getFrequency=(array)=>{
     let res=[]
 for (let i=0;i<array.length;i++){
     let count = 1
@@ -10,4 +10,8 @@ for (let i=0;i<array.length;i++){
         res.push(count)
     }
 }
+return res
+}
+const getValue=(array)=>{   
+    const valArray= getFrequency(array)
 }
