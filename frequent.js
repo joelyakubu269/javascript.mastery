@@ -14,4 +14,5 @@ return res
 }
 const getValue=(array)=>{   
     const valArray= getFrequency(array)
+    for (let i=0;i<)
 }
