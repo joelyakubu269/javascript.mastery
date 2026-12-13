@@ -16,6 +16,8 @@ const getValue=(array)=>{
     const valArray= getFrequency(array)
     let max= valArray[0]
     for (let i=0;i<valArray.length;i++){
-        if 
+        if (max<valArray[i]){
+            max=valArray[i]
+        }
     }
 }
