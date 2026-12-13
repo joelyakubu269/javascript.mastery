@@ -1,10 +1,10 @@
-let arr= ["a","b","c","c","b","a","a"]
+
 const getFrequency=(array)=>{
     let res=[]
 for (let i=0;i<array.length;i++){
     let count = 1
     for (let j=1; j<array.length;j++){
-        if (arr[i]==arr[j]){
+        if (array[i]==array[j]){
             count++
         }
         res.push(count)
