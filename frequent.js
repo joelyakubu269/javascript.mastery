@@ -12,7 +12,7 @@ for (let i=0;i<array.length;i++){
 }
 return res
 }
-const getValue=(array)=>{   
+const getIndex=(array)=>{   
     const valArray= getFrequency(array)
     let max= valArray[0]
     let index= 0
@@ -24,3 +24,9 @@ const getValue=(array)=>{
     }
     return index
 }
+const getValue=(array)=>{
+    const res= getFrequency(array)
+    const index= getIndex(res)
+    return array[index]
+}
+console.log(getValue(arr))
