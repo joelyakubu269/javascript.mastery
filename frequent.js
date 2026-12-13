@@ -3,22 +3,23 @@ const getFrequency=(array)=>{
     let res=[]
 for (let i=0;i<array.length;i++){
     let count = 1
-    for (let j=1; j<array.length;j++){
-        if (array[i]==array[j]){
+    for (let j=0; j<array.length;j++){
+        if (i!= j && array[i]===array[j]){
             count++
         }
-        res.push(count)
+        
     }
+    res.push(count)
 }
 return res
 }
 const getIndex=(array)=>{   
-    const valArray= getFrequency(array)
-    let max= valArray[0]
+    
+    let max= array[0]
     let index= 0
-    for (let i=0;i<valArray.length;i++){
-        if (max<valArray[i]){
-            max=valArray[i]
+    for (let i=0;i<array.length;i++){
+        if (max<array[i]){
+            max=array[i]
             index= i
         }
     }
