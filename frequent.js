@@ -14,5 +14,8 @@ return res
 }
 const getValue=(array)=>{   
     const valArray= getFrequency(array)
-    for (let i=0;i<)
+    let max= valArray[0]
+    for (let i=0;i<valArray.length;i++){
+        if 
+    }
 }
